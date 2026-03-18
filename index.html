@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>俄羅斯方塊</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>俄羅斯方塊</h1>
+        
+        <!-- 開始菜單 -->
+        <div id="startMenu" class="start-menu">
+            <h2>選擇遊戲模式</h2>
+            <div class="mode-selection">
+                <h3>難度</h3>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn" data-difficulty="easy">簡單</button>
+                    <button class="difficulty-btn active" data-difficulty="normal">普通</button>
+                    <button class="difficulty-btn" data-difficulty="hard">困難</button>
+                </div>
+            </div>
+            <div class="mode-selection">
+                <h3>模式</h3>
+                <div class="mode-buttons">
+                    <button class="mode-btn active" data-mode="classic">經典模式</button>
+                    <button class="mode-btn" data-mode="timed">限時模式</button>
+                </div>
+                <div id="timeSelection" class="time-selection hidden">
+                    <label>時間限制：</label>
+                    <select id="timeLimit">
+                        <option value="60">1 分鐘</option>
+                        <option value="120">2 分鐘</option>
+                        <option value="180" selected>3 分鐘</option>
+                        <option value="300">5 分鐘</option>
+                    </select>
+                </div>
+            </div>
+            <button id="startBtn" class="start-button">開始遊戲</button>
+        </div>
+        
+        <!-- 遊戲主界面 -->
+        <div id="gameArea" class="game-area hidden">
+            <div class="game-wrapper">
+                <div class="game-main">
+                    <div class="top-info">
+                        <div class="info-item">
+                            <span class="label">分數</span>
+                            <span id="score" class="value">0</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">等級</span>
+                            <span id="level" class="value">1</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">消除</span>
+                            <span id="lines" class="value">0</span>
+                        </div>
+                        <div id="timerDisplay" class="info-item hidden">
+                            <span class="label">時間</span>
+                            <span id="timer" class="value">3:00</span>
+                        </div>
+                    </div>
+                    <canvas id="gameCanvas" width="300" height="600"></canvas>
+                    <div class="next-piece-container">
+                        <span class="label">下一個</span>
+                        <canvas id="nextCanvas" width="100" height="100"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 觸摸控制按鈕 -->
+            <div class="touch-controls">
+                <div class="touch-row">
+                    <button class="touch-btn" id="btnRotate">↻<br>旋轉</button>
+                </div>
+                <div class="touch-row">
+                    <button class="touch-btn" id="btnLeft">←</button>
+                    <button class="touch-btn" id="btnDown">↓</button>
+                    <button class="touch-btn" id="btnRight">→</button>
+                </div>
+                <div class="touch-row">
+                    <button class="touch-btn drop-btn" id="btnDrop">硬降<br>⤓</button>
+                    <button class="touch-btn pause-btn" id="btnPause">暫停</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 遊戲結束 -->
+        <div id="gameOver" class="game-over hidden">
+            <h2 id="gameOverTitle">遊戲結束</h2>
+            <p>最終分數：<span id="finalScore">0</span></p>
+            <p>消除行數：<span id="finalLines">0</span></p>
+            <p id="finalTime" class="hidden">遊戲時長：<span id="gameDuration">0:00</span></p>
+            <div class="game-over-buttons">
+                <button id="restartBtn">再玩一次</button>
+                <button id="menuBtn">返回菜單</button>
+            </div>
+        </div>
+        
+        <!-- 暫停 -->
+        <div id="pause" class="pause hidden">
+            <h2>暫停</h2>
+            <p>點擊繼續按鈕或按 P 鍵</p>
+            <button id="resumeBtn">繼續遊戲</button>
+        </div>
+    </div>
+    <script src="js/utils.js"></script>
+    <script src="js/pieces.js"></script>
+    <script src="js/board.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

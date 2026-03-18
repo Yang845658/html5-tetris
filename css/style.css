@@ -1,0 +1,445 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    overflow-x: hidden;
+    touch-action: manipulation;
+}
+
+.game-container {
+    text-align: center;
+    padding: 10px;
+    width: 100%;
+    max-width: 500px;
+}
+
+h1 {
+    margin-bottom: 15px;
+    font-size: 2em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* 開始菜單 */
+.start-menu {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 15px;
+    border: 2px solid #4a4a6a;
+    margin: 20px auto;
+}
+
+.start-menu h2 {
+    margin-bottom: 25px;
+    font-size: 1.5em;
+}
+
+.mode-selection {
+    margin-bottom: 20px;
+}
+
+.mode-selection h3 {
+    margin-bottom: 10px;
+    color: #aaa;
+}
+
+.difficulty-buttons, .mode-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.difficulty-btn, .mode-btn {
+    padding: 12px 25px;
+    font-size: 1em;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #4a4a6a;
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.difficulty-btn:hover, .mode-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.difficulty-btn.active, .mode-btn.active {
+    background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+    color: #1a1a2e;
+    border-color: #00ff88;
+}
+
+.time-selection {
+    margin-top: 15px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+}
+
+.time-selection label {
+    margin-right: 10px;
+}
+
+.time-selection select {
+    padding: 8px 15px;
+    font-size: 1em;
+    border-radius: 5px;
+    border: 2px solid #4a4a6a;
+    background: #1a1a2e;
+    color: #fff;
+}
+
+.start-button {
+    margin-top: 20px;
+    padding: 15px 40px;
+    font-size: 1.2em;
+    background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+    border: none;
+    border-radius: 10px;
+    color: #1a1a2e;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+.start-button:hover {
+    transform: scale(1.05);
+}
+
+/* 遊戲區域 */
+.game-area {
+    display: block;
+}
+
+.game-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.game-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.top-info {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.info-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px 15px;
+    border-radius: 8px;
+    border: 2px solid #4a4a6a;
+    min-width: 70px;
+}
+
+.info-item .label {
+    display: block;
+    font-size: 0.75em;
+    color: #aaa;
+    margin-bottom: 2px;
+}
+
+.info-item .value {
+    display: block;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #00ff88;
+}
+
+#gameCanvas {
+    border: 3px solid #4a4a6a;
+    border-radius: 5px;
+    background-color: #0f0f1a;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    touch-action: none;
+}
+
+.next-piece-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.next-piece-container .label {
+    font-size: 0.9em;
+    color: #aaa;
+}
+
+#nextCanvas {
+    border: 2px solid #4a4a6a;
+    border-radius: 5px;
+    background-color: #0f0f1a;
+}
+
+/* 觸摸控制按鈕 */
+.touch-controls {
+    margin-top: 15px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    display: none;  /* 默認隱藏，手機端顯示 */
+}
+
+.touch-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.touch-row:last-child {
+    margin-bottom: 0;
+}
+
+.touch-btn {
+    width: 70px;
+    height: 60px;
+    font-size: 1.2em;
+    background: linear-gradient(135deg, #3a3a5a 0%, #2a2a4a 100%);
+    border: 2px solid #5a5a7a;
+    border-radius: 10px;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.1s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.2;
+    font-weight: bold;
+}
+
+.touch-btn:active {
+    transform: scale(0.95);
+    background: linear-gradient(135deg, #4a4a6a 0%, #3a3a5a 100%);
+}
+
+.touch-btn.drop-btn {
+    background: linear-gradient(135deg, #ff8844 0%, #ff6622 100%);
+    border-color: #ffaa66;
+}
+
+.touch-btn.pause-btn {
+    background: linear-gradient(135deg, #6666aa 0%, #444488 100%);
+    border-color: #8888cc;
+}
+
+#btnLeft, #btnRight {
+    font-size: 1.5em;
+}
+
+#btnDown {
+    font-size: 1.5em;
+}
+
+#btnRotate {
+    width: 100px;
+}
+
+.drop-btn, .pause-btn {
+    min-width: 80px;
+}
+
+/* 遊戲結束 */
+.game-over, .pause {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+    border: 3px solid #ff4444;
+    z-index: 100;
+    min-width: 280px;
+}
+
+.pause {
+    border-color: #ffaa00;
+}
+
+.game-over h2, .pause h2 {
+    font-size: 1.8em;
+    margin-bottom: 15px;
+}
+
+.game-over p, .pause p {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+}
+
+#finalScore, #finalLines {
+    color: #00ff88;
+    font-weight: bold;
+}
+
+.game-over-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.game-over-buttons button, #resumeBtn {
+    padding: 12px 25px;
+    font-size: 1em;
+    background: linear-gradient(135deg, #00ff88 0%, #00cc6a 100%);
+    border: none;
+    border-radius: 8px;
+    color: #1a1a2e;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+.game-over-buttons button:hover, #resumeBtn:hover {
+    transform: scale(1.05);
+}
+
+#menuBtn {
+    background: linear-gradient(135deg, #888 0%, #666 100%);
+}
+
+#resumeBtn {
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* 手機端適配 */
+@media (max-width: 600px) {
+    body {
+        padding: 5px;
+    }
+    
+    h1 {
+        font-size: 1.5em;
+        margin-bottom: 10px;
+    }
+    
+    .start-menu {
+        padding: 20px 15px;
+        margin: 10px;
+    }
+    
+    .start-menu h2 {
+        font-size: 1.3em;
+    }
+    
+    .difficulty-btn, .mode-btn {
+        padding: 10px 18px;
+        font-size: 0.9em;
+    }
+    
+    .start-button {
+        padding: 12px 30px;
+        font-size: 1em;
+    }
+    
+    #gameCanvas {
+        width: 250px;
+        height: 500px;
+    }
+    
+    .top-info {
+        gap: 8px;
+    }
+    
+    .info-item {
+        padding: 6px 12px;
+        min-width: 60px;
+    }
+    
+    .info-item .value {
+        font-size: 1em;
+    }
+    
+    .touch-controls {
+        display: block;
+    }
+    
+    .touch-btn {
+        width: 60px;
+        height: 55px;
+        font-size: 1em;
+    }
+    
+    #btnRotate {
+        width: 90px;
+    }
+    
+    .game-over, .pause {
+        padding: 25px 20px;
+        min-width: 250px;
+    }
+    
+    .game-over h2, .pause h2 {
+        font-size: 1.5em;
+    }
+}
+
+/* 平板端適配 */
+@media (min-width: 601px) and (max-width: 900px) {
+    .touch-controls {
+        display: block;
+    }
+    
+    .touch-btn {
+        width: 80px;
+        height: 65px;
+    }
+}
+
+/* 桌面端 - 顯示觸摸按鈕（可選） */
+@media (min-width: 901px) {
+    .touch-controls {
+        display: block;  /* 桌面端也顯示，方便測試 */
+    }
+}
+
+/* 橫屏模式優化 */
+@media (orientation: landscape) and (max-height: 600px) {
+    .game-container {
+        padding: 5px;
+    }
+    
+    h1 {
+        font-size: 1.2em;
+        margin-bottom: 5px;
+    }
+    
+    .touch-controls {
+        margin-top: 5px;
+        padding: 10px;
+    }
+    
+    .touch-row {
+        margin-bottom: 5px;
+    }
+    
+    .touch-btn {
+        height: 45px;
+    }
+}
