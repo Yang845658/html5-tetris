@@ -1,3 +1,43 @@
+/* CSS 變量 - 主題支持 */
+:root {
+    --bg-gradient-start: #1a1a2e;
+    --bg-gradient-end: #16213e;
+    --text-color: #fff;
+    --panel-bg: rgba(255, 255, 255, 0.1);
+    --border-color: #4a4a6a;
+    --canvas-bg: #0f0f1a;
+    --grid-color: #1a1a2e;
+    --info-bg: rgba(255, 255, 255, 0.1);
+    --value-color: #00ff88;
+    --label-color: #aaa;
+    --btn-bg: rgba(255, 255, 255, 0.1);
+    --btn-hover: rgba(255, 255, 255, 0.2);
+    --touch-btn-bg-start: #3a3a5a;
+    --touch-btn-bg-end: #2a2a4a;
+    --touch-btn-active-start: #4a4a6a;
+    --touch-btn-active-end: #3a3a5a;
+}
+
+/* 亮色主題 */
+body.light-theme {
+    --bg-gradient-start: #f0f0f5;
+    --bg-gradient-end: #e0e0e8;
+    --text-color: #1a1a2e;
+    --panel-bg: rgba(0, 0, 0, 0.05);
+    --border-color: #ccc;
+    --canvas-bg: #ffffff;
+    --grid-color: #e0e0e0;
+    --info-bg: rgba(0, 0, 0, 0.08);
+    --value-color: #00aa55;
+    --label-color: #666;
+    --btn-bg: rgba(0, 0, 0, 0.08);
+    --btn-hover: rgba(0, 0, 0, 0.15);
+    --touch-btn-bg-start: #d0d0d8;
+    --touch-btn-bg-end: #c0c0c8;
+    --touch-btn-active-start: #b0b0b8;
+    --touch-btn-active-end: #a0a0a8;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -7,14 +47,15 @@
 
 body {
     font-family: 'Arial', sans-serif;
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #fff;
+    color: var(--text-color);
     overflow-x: hidden;
     touch-action: manipulation;
+    transition: background 0.3s, color 0.3s;
 }
 
 .game-container {
@@ -32,10 +73,10 @@ h1 {
 
 /* 開始菜單 */
 .start-menu {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--panel-bg);
     padding: 30px;
     border-radius: 15px;
-    border: 2px solid #4a4a6a;
+    border: 2px solid var(--border-color);
     margin: 20px auto;
 }
 
@@ -44,13 +85,43 @@ h1 {
     font-size: 1.5em;
 }
 
+.settings-row {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.toggle-label:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.toggle-label input[type="checkbox"] {
+    display: none;
+}
+
+.toggle-text {
+    font-size: 1.1em;
+    color: #fff;
+}
+
 .mode-selection {
     margin-bottom: 20px;
 }
 
 .mode-selection h3 {
     margin-bottom: 10px;
-    color: #aaa;
+    color: var(--label-color);
 }
 
 .difficulty-buttons, .mode-buttons {
@@ -63,16 +134,16 @@ h1 {
 .difficulty-btn, .mode-btn {
     padding: 12px 25px;
     font-size: 1em;
-    background: rgba(255, 255, 255, 0.1);
-    border: 2px solid #4a4a6a;
+    background: var(--btn-bg);
+    border: 2px solid var(--border-color);
     border-radius: 8px;
-    color: #fff;
+    color: var(--text-color);
     cursor: pointer;
     transition: all 0.3s;
 }
 
 .difficulty-btn:hover, .mode-btn:hover {
-    background: rgba(255, 255, 255, 0.2);
+    background: var(--btn-hover);
 }
 
 .difficulty-btn.active, .mode-btn.active {
@@ -84,21 +155,22 @@ h1 {
 .time-selection {
     margin-top: 15px;
     padding: 15px;
-    background: rgba(0, 0, 0, 0.2);
+    background: var(--info-bg);
     border-radius: 8px;
 }
 
 .time-selection label {
     margin-right: 10px;
+    color: var(--text-color);
 }
 
 .time-selection select {
     padding: 8px 15px;
     font-size: 1em;
     border-radius: 5px;
-    border: 2px solid #4a4a6a;
-    background: #1a1a2e;
-    color: #fff;
+    border: 2px solid var(--border-color);
+    background: var(--canvas-bg);
+    color: var(--text-color);
 }
 
 .start-button {
@@ -115,6 +187,142 @@ h1 {
 }
 
 .start-button:hover {
+    transform: scale(1.05);
+}
+
+.leaderboard-button {
+    margin-top: 15px;
+    padding: 12px 30px;
+    font-size: 1.1em;
+    background: linear-gradient(135deg, #ffaa00 0%, #ff8800 100%);
+    border: none;
+    border-radius: 10px;
+    color: #1a1a2e;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+.leaderboard-button:hover {
+    transform: scale(1.05);
+}
+
+.high-score-display {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: rgba(255, 170, 0, 0.2);
+    border: 2px solid #ffaa00;
+    border-radius: 8px;
+    font-size: 1.1em;
+    color: #ffaa00;
+}
+
+#highScoreValue {
+    font-weight: bold;
+    font-size: 1.3em;
+}
+
+/* 遊戲結束區域的新記錄和排名顯示 */
+.new-record {
+    color: #ffaa00;
+    font-size: 1.3em;
+    font-weight: bold;
+    margin: 10px 0;
+    animation: pulse 1s infinite;
+}
+
+.rank-display {
+    color: #aaa;
+    font-size: 1em;
+    margin-bottom: 15px;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* 排行榜 */
+.leaderboard {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+    border: 3px solid #ffaa00;
+    z-index: 100;
+    min-width: 320px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.leaderboard h2 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    color: #ffaa00;
+}
+
+.leaderboard-list {
+    margin-bottom: 20px;
+}
+
+.leaderboard-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    border-left: 4px solid #ffaa00;
+}
+
+.leaderboard-item:nth-child(1) {
+    border-left-color: #ffd700;
+    background: rgba(255, 215, 0, 0.15);
+}
+
+.leaderboard-item:nth-child(2) {
+    border-left-color: #c0c0c0;
+    background: rgba(192, 192, 192, 0.15);
+}
+
+.leaderboard-item:nth-child(3) {
+    border-left-color: #cd7f32;
+    background: rgba(205, 127, 50, 0.15);
+}
+
+.leaderboard-rank {
+    font-weight: bold;
+    color: #ffaa00;
+    min-width: 30px;
+}
+
+.leaderboard-score {
+    font-weight: bold;
+    color: #00ff88;
+}
+
+.leaderboard-details {
+    font-size: 0.85em;
+    color: #aaa;
+    margin-top: 5px;
+}
+
+.close-btn {
+    padding: 12px 30px;
+    font-size: 1em;
+    background: linear-gradient(135deg, #888 0%, #666 100%);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+
+.close-btn:hover {
     transform: scale(1.05);
 }
 
@@ -144,17 +352,17 @@ h1 {
 }
 
 .info-item {
-    background: rgba(255, 255, 255, 0.1);
+    background: var(--info-bg);
     padding: 8px 15px;
     border-radius: 8px;
-    border: 2px solid #4a4a6a;
+    border: 2px solid var(--border-color);
     min-width: 70px;
 }
 
 .info-item .label {
     display: block;
     font-size: 0.75em;
-    color: #aaa;
+    color: var(--label-color);
     margin-bottom: 2px;
 }
 
@@ -162,14 +370,14 @@ h1 {
     display: block;
     font-size: 1.2em;
     font-weight: bold;
-    color: #00ff88;
+    color: var(--value-color);
 }
 
 #gameCanvas {
-    border: 3px solid #4a4a6a;
+    border: 3px solid var(--border-color);
     border-radius: 5px;
-    background-color: #0f0f1a;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    background-color: var(--canvas-bg);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
     touch-action: none;
 }
 
@@ -181,13 +389,13 @@ h1 {
 
 .next-piece-container .label {
     font-size: 0.9em;
-    color: #aaa;
+    color: var(--label-color);
 }
 
 #nextCanvas {
-    border: 2px solid #4a4a6a;
+    border: 2px solid var(--border-color);
     border-radius: 5px;
-    background-color: #0f0f1a;
+    background-color: var(--canvas-bg);
 }
 
 /* 觸摸控制按鈕 */
@@ -214,10 +422,10 @@ h1 {
     width: 70px;
     height: 60px;
     font-size: 1.2em;
-    background: linear-gradient(135deg, #3a3a5a 0%, #2a2a4a 100%);
-    border: 2px solid #5a5a7a;
+    background: linear-gradient(135deg, var(--touch-btn-bg-start) 0%, var(--touch-btn-bg-end) 100%);
+    border: 2px solid var(--border-color);
     border-radius: 10px;
-    color: #fff;
+    color: var(--text-color);
     cursor: pointer;
     transition: all 0.1s;
     display: flex;
@@ -230,7 +438,7 @@ h1 {
 
 .touch-btn:active {
     transform: scale(0.95);
-    background: linear-gradient(135deg, #4a4a6a 0%, #3a3a5a 100%);
+    background: linear-gradient(135deg, var(--touch-btn-active-start) 0%, var(--touch-btn-active-end) 100%);
 }
 
 .touch-btn.drop-btn {

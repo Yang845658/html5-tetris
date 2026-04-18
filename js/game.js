@@ -111,6 +111,11 @@ class Game {
         this.gameStartTime = Date.now();
         this.gameDuration = 0;
         
+        // 初始化音效（需要用戶交互）
+        if (typeof audioManager !== 'undefined') {
+            audioManager.init();
+        }
+        
         this.nextPiece = createPiece();
         this.spawnPiece();
         
@@ -221,12 +226,13 @@ class Game {
      * 渲染遊戲畫面
      */
     draw() {
-        // 清空畫布
-        this.ctx.fillStyle = '#0f0f1a';
+        // 根據主題設置背景色
+        const isLightTheme = document.body.classList.contains('light-theme');
+        this.ctx.fillStyle = isLightTheme ? '#ffffff' : '#0f0f1a';
         this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
         
         // 繪製網格線
-        this.drawGrid();
+        this.drawGrid(isLightTheme);
         
         // 繪製已放置的方塊
         this.drawBoard();
@@ -241,8 +247,8 @@ class Game {
     /**
      * 繪製網格線
      */
-    drawGrid() {
-        this.ctx.strokeStyle = '#1a1a2e';
+    drawGrid(isLightTheme = false) {
+        this.ctx.strokeStyle = isLightTheme ? '#e0e0e0' : '#1a1a2e';
         this.ctx.lineWidth = 1;
         
         for (let x = 0; x <= this.cols; x++) {
@@ -316,7 +322,8 @@ class Game {
      * 繪製下一個方塊預覽
      */
     drawNextPiece() {
-        this.nextCtx.fillStyle = '#0f0f1a';
+        const isLightTheme = document.body.classList.contains('light-theme');
+        this.nextCtx.fillStyle = isLightTheme ? '#ffffff' : '#0f0f1a';
         this.nextCtx.fillRect(0, 0, this.nextCanvas.width, this.nextCanvas.height);
         
         if (!this.nextPiece) return;
@@ -396,14 +403,18 @@ class Game {
      * 向左移動
      */
     moveLeft() {
-        this.move(-1, 0);
+        if (this.move(-1, 0)) {
+            if (typeof audioManager !== 'undefined') audioManager.play('move');
+        }
     }
 
     /**
      * 向右移動
      */
     moveRight() {
-        this.move(1, 0);
+        if (this.move(1, 0)) {
+            if (typeof audioManager !== 'undefined') audioManager.play('move');
+        }
     }
 
     /**
@@ -437,6 +448,9 @@ class Game {
                 this.currentPiece.shape = originalShape;
             }
         }
+        
+        // 播放旋轉音效
+        if (typeof audioManager !== 'undefined') audioManager.play('rotate');
     }
 
     /**
@@ -452,6 +466,9 @@ class Game {
         
         this.score += dropDistance * 2;
         this.updateUI();
+        
+        // 播放掉落音效
+        if (typeof audioManager !== 'undefined') audioManager.play('drop');
         this.lockPiece();
     }
 
@@ -464,11 +481,15 @@ class Game {
         const linesCleared = this.board.clearLines();
         if (linesCleared > 0) {
             this.addScore(linesCleared);
+            // 播放消除音效
+            if (typeof audioManager !== 'undefined') audioManager.playClear(linesCleared);
         }
         
         if (this.board.isGameOver()) {
             this.gameOver = true;
             this.stopTimer();
+            // 播放遊戲結束音效
+            if (typeof audioManager !== 'undefined') audioManager.play('gameOver');
             return;
         }
         
@@ -486,7 +507,13 @@ class Game {
         this.score += Math.floor(baseScore * this.level * config.scoreMultiplier);
         this.lines += linesCleared;
         
+        const oldLevel = this.level;
         this.level = Math.floor(this.lines / 10) + 1;
+        
+        // 等級提升時播放音效
+        if (this.level > oldLevel && typeof audioManager !== 'undefined') {
+            audioManager.play('levelUp');
+        }
         
         // 根據難度更新速度
         this.dropInterval = Math.max(
@@ -541,6 +568,9 @@ class Game {
         const finalLinesEl = document.getElementById('finalLines');
         const finalTimeEl = document.getElementById('finalTime');
         const gameDurationEl = document.getElementById('gameDuration');
+        const newRecordEl = document.getElementById('newRecord');
+        const rankDisplayEl = document.getElementById('rankDisplay');
+        const currentRankEl = document.getElementById('currentRank');
         
         if (finalScoreEl) finalScoreEl.textContent = this.score;
         if (finalLinesEl) finalLinesEl.textContent = this.lines;
@@ -551,6 +581,35 @@ class Game {
             const seconds = this.gameDuration % 60;
             gameDurationEl.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
             finalTimeEl.classList.remove('hidden');
+        }
+        
+        // 保存成績並顯示排名
+        if (typeof scoreManager !== 'undefined') {
+            // 檢查是否为新記錄
+            const isNewRecord = scoreManager.isNewRecord(this.score);
+            if (newRecordEl) {
+                if (isNewRecord && this.score > 0) {
+                    newRecordEl.classList.remove('hidden');
+                } else {
+                    newRecordEl.classList.add('hidden');
+                }
+            }
+            
+            // 保存成績
+            const rank = scoreManager.addScore(
+                this.score,
+                this.lines,
+                this.level,
+                this.difficulty,
+                this.gameMode,
+                this.gameDuration
+            );
+            
+            // 顯示排名
+            if (rankDisplayEl && currentRankEl) {
+                currentRankEl.textContent = rank;
+                rankDisplayEl.classList.remove('hidden');
+            }
         }
         
         if (gameOverEl) gameOverEl.classList.remove('hidden');

@@ -13,6 +13,19 @@
         <!-- 開始菜單 -->
         <div id="startMenu" class="start-menu">
             <h2>選擇遊戲模式</h2>
+            
+            <!-- 設置行：音效和主題 -->
+            <div class="settings-row">
+                <label class="toggle-label">
+                    <input type="checkbox" id="soundToggle" checked>
+                    <span class="toggle-text">🔊 音效</span>
+                </label>
+                <label class="toggle-label">
+                    <input type="checkbox" id="themeToggle">
+                    <span class="toggle-text">🌙 暗色主題</span>
+                </label>
+            </div>
+            
             <div class="mode-selection">
                 <h3>難度</h3>
                 <div class="difficulty-buttons">
@@ -38,6 +51,8 @@
                 </div>
             </div>
             <button id="startBtn" class="start-button">開始遊戲</button>
+            <button id="leaderboardBtn" class="leaderboard-button">🏆 排行榜</button>
+            <div id="highScoreDisplay" class="high-score-display">最高分：<span id="highScoreValue">0</span></div>
         </div>
         
         <!-- 遊戲主界面 -->
@@ -93,10 +108,19 @@
             <p>最終分數：<span id="finalScore">0</span></p>
             <p>消除行數：<span id="finalLines">0</span></p>
             <p id="finalTime" class="hidden">遊戲時長：<span id="gameDuration">0:00</span></p>
+            <p id="newRecord" class="new-record hidden">🏆 新記錄！</p>
+            <p id="rankDisplay" class="rank-display">排名：第 <span id="currentRank">-</span> 名</p>
             <div class="game-over-buttons">
                 <button id="restartBtn">再玩一次</button>
                 <button id="menuBtn">返回菜單</button>
             </div>
+        </div>
+        
+        <!-- 排行榜 -->
+        <div id="leaderboard" class="leaderboard hidden">
+            <h2>🏆 排行榜</h2>
+            <div id="leaderboardList" class="leaderboard-list"></div>
+            <button id="closeLeaderboardBtn" class="close-btn">關閉</button>
         </div>
         
         <!-- 暫停 -->
@@ -109,6 +133,8 @@
     <script src="js/utils.js"></script>
     <script src="js/pieces.js"></script>
     <script src="js/board.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/score.js"></script>
     <script src="js/game.js"></script>
     <script src="js/main.js"></script>
 </body>

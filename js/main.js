@@ -13,6 +13,50 @@ let currentTimeLimit = 180;
  * 初始化菜單
  */
 function initMenu() {
+    // 音效開關
+    const soundToggle = document.getElementById('soundToggle');
+    if (soundToggle) {
+        // 從 localStorage 讀取設置
+        const savedSound = localStorage.getItem('tetris_sound');
+        if (savedSound !== null) {
+            soundToggle.checked = savedSound === 'true';
+        }
+        if (typeof audioManager !== 'undefined') {
+            audioManager.enabled = soundToggle.checked;
+        }
+        
+        soundToggle.addEventListener('change', () => {
+            if (typeof audioManager !== 'undefined') {
+                audioManager.enabled = soundToggle.checked;
+                localStorage.setItem('tetris_sound', soundToggle.checked);
+            }
+        });
+    }
+    
+    // 主題切換
+    const themeToggle = document.getElementById('themeToggle');
+    if (themeToggle) {
+        // 從 localStorage 讀取設置
+        const savedTheme = localStorage.getItem('tetris_theme');
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-theme');
+            themeToggle.checked = false;
+        } else {
+            document.body.classList.remove('light-theme');
+            themeToggle.checked = true;
+        }
+        
+        themeToggle.addEventListener('change', () => {
+            if (themeToggle.checked) {
+                document.body.classList.remove('light-theme');
+                localStorage.setItem('tetris_theme', 'dark');
+            } else {
+                document.body.classList.add('light-theme');
+                localStorage.setItem('tetris_theme', 'light');
+            }
+        });
+    }
+    
     // 難度按鈕
     const difficultyBtns = document.querySelectorAll('.difficulty-btn');
     difficultyBtns.forEach(btn => {
@@ -55,6 +99,73 @@ function initMenu() {
     if (startBtn) {
         startBtn.addEventListener('click', startGame);
     }
+    
+    // 排行榜按鈕
+    const leaderboardBtn = document.getElementById('leaderboardBtn');
+    const leaderboardEl = document.getElementById('leaderboard');
+    const closeLeaderboardBtn = document.getElementById('closeLeaderboardBtn');
+    
+    if (leaderboardBtn && leaderboardEl) {
+        leaderboardBtn.addEventListener('click', () => {
+            showLeaderboard();
+        });
+    }
+    
+    if (closeLeaderboardBtn && leaderboardEl) {
+        closeLeaderboardBtn.addEventListener('click', () => {
+            leaderboardEl.classList.add('hidden');
+        });
+    }
+    
+    // 更新最高分顯示
+    updateHighScoreDisplay();
+}
+
+/**
+ * 更新最高分顯示
+ */
+function updateHighScoreDisplay() {
+    const highScoreValueEl = document.getElementById('highScoreValue');
+    if (highScoreValueEl && typeof scoreManager !== 'undefined') {
+        const highScore = scoreManager.getHighScore();
+        highScoreValueEl.textContent = highScore;
+    }
+}
+
+/**
+ * 顯示排行榜
+ */
+function showLeaderboard() {
+    if (typeof scoreManager === 'undefined') return;
+    
+    const leaderboardEl = document.getElementById('leaderboard');
+    const leaderboardListEl = document.getElementById('leaderboardList');
+    
+    if (!leaderboardEl || !leaderboardListEl) return;
+    
+    const scores = scoreManager.getTopScores(10);
+    
+    if (scores.length === 0) {
+        leaderboardListEl.innerHTML = '<p style="text-align:center;color:#aaa;">暫無記錄</p>';
+    } else {
+        leaderboardListEl.innerHTML = scores.map((score, index) => {
+            const rank = index + 1;
+            const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `${rank}.`;
+            const details = `${score.difficulty} | ${score.mode === 'timed' ? '限時' : '經典'} | ${scoreManager.formatDuration(score.duration)} | ${scoreManager.formatDate(score.date)}`;
+            
+            return `
+                <div class="leaderboard-item">
+                    <div>
+                        <span class="leaderboard-rank">${medal}</span>
+                        <span class="leaderboard-score">${score.score.toLocaleString()}</span>
+                        <div class="leaderboard-details">${details}</div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+    
+    leaderboardEl.classList.remove('hidden');
 }
 
 /**

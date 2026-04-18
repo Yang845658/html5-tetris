@@ -1,0 +1,15 @@
+{
+  "name": "html5-tetris",
+  "version": "2.0.0",
+  "description": "俄羅斯方塊 - HTML5 經典遊戲 (TypeScript + Vite)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": ["tetris", "game", "html5", "typescript", "vite"],
+  "author": "",
+  "license": "MIT"
+}
